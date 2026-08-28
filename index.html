@@ -1,0 +1,3180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BIET Davangere | Bapuji Institute of Engineering & Technology | built by SANDESH K</title>
+
+<meta name="description"
+content="Bapuji Institute of Engineering and Technology, Davangere - College Portal for Students, Teachers and Academics">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+    --primary:#2457ff;
+    --primary-dark:#173bb3;
+    --secondary:#6c4cff;
+    --accent:#00c9a7;
+
+    --bg:#f6f8fc;
+    --surface:#ffffff;
+    --surface-2:#eef2ff;
+
+    --text:#111827;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+
+    --success:#16a34a;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+
+    --shadow:0 20px 60px rgba(25,40,80,.08);
+    --radius:22px;
+}
+
+.dark{
+    --bg:#090d18;
+    --surface:#111827;
+    --surface-2:#182033;
+    --text:#f9fafb;
+    --muted:#9ca3af;
+    --border:#263044;
+    --shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+
+h1,h2,h3,h4{
+    font-family:"Space Grotesk",sans-serif;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:0;
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(229,231,235,.7);
+}
+
+.dark .navbar{
+    background:rgba(9,13,24,.8);
+    border-color:var(--border);
+}
+
+.nav-inner{
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    color:white;
+    font-weight:800;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    box-shadow:0 10px 25px rgba(36,87,255,.25);
+}
+
+.logo-text{
+    line-height:1.1;
+}
+
+.logo-text strong{
+    display:block;
+    font-size:18px;
+}
+
+.logo-text span{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:26px;
+}
+
+.nav-links a{
+    font-size:14px;
+    font-weight:600;
+    color:var(--muted);
+    transition:.2s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.icon-btn{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:var(--surface-2);
+    color:var(--text);
+}
+
+.mobile-menu{
+    display:none;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn{
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    box-shadow:0 10px 25px rgba(36,87,255,.2);
+}
+
+.btn-outline{
+    border:1px solid var(--border);
+    color:var(--text);
+    background:var(--surface);
+}
+
+.btn-success{
+    background:var(--success);
+    color:white;
+}
+
+.btn-danger{
+    background:var(--danger);
+    color:white;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    min-height:760px;
+    padding-top:150px;
+    padding-bottom:80px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:550px;
+    height:550px;
+    background:rgba(36,87,255,.12);
+    border-radius:50%;
+    filter:blur(100px);
+    right:-150px;
+    top:80px;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(108,76,255,.1);
+    border-radius:50%;
+    filter:blur(100px);
+    left:-100px;
+    bottom:0;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:70px;
+    align-items:center;
+    position:relative;
+    z-index:1;
+}
+
+.badge{
+    display:inline-flex;
+    padding:7px 12px;
+    border-radius:100px;
+    background:var(--surface-2);
+    color:var(--primary);
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(42px,6vw,72px);
+    line-height:1;
+    letter-spacing:-3px;
+    margin-bottom:24px;
+}
+
+.gradient-text{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    font-size:18px;
+    color:var(--muted);
+    max-width:650px;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.hero-stats{
+    display:flex;
+    gap:35px;
+    margin-top:40px;
+}
+
+.stat strong{
+    display:block;
+    font-size:25px;
+}
+
+.stat span{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.hero-card{
+    background:linear-gradient(145deg,#111b3c,#253c91);
+    border-radius:32px;
+    min-height:500px;
+    padding:28px;
+    color:white;
+    box-shadow:0 30px 80px rgba(30,50,120,.3);
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-card::before{
+    content:"";
+    position:absolute;
+    width:280px;
+    height:280px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:50%;
+    right:-100px;
+    top:-100px;
+}
+
+.hero-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.live{
+    padding:6px 10px;
+    border-radius:100px;
+    background:rgba(0,201,167,.15);
+    color:#54f5d8;
+    font-size:11px;
+    font-weight:700;
+}
+
+.campus-visual{
+    height:270px;
+    margin:30px 0;
+    border-radius:22px;
+    background:
+        linear-gradient(rgba(20,40,100,.1),rgba(20,40,100,.4)),
+        linear-gradient(135deg,#5175d9,#172d79);
+    display:flex;
+    align-items:end;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.building{
+    width:75%;
+    height:60%;
+    background:rgba(255,255,255,.92);
+    border-radius:10px 10px 0 0;
+    position:relative;
+}
+
+.building::before{
+    content:"BIET";
+    position:absolute;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#1b337b;
+    font-size:26px;
+    font-weight:900;
+}
+
+.windows{
+    position:absolute;
+    left:10%;
+    right:10%;
+    bottom:30px;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:10px;
+}
+
+.windows span{
+    height:35px;
+    background:#6d91ed;
+    border-radius:4px;
+}
+
+.hero-card-info{
+    display:flex;
+    justify-content:space-between;
+}
+
+.hero-card-info span{
+    color:#aebbe9;
+    font-size:12px;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+section{
+    padding:100px 0;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:30px;
+    margin-bottom:45px;
+}
+
+.section-head h2{
+    font-size:40px;
+    line-height:1.1;
+    letter-spacing:-1.5px;
+}
+
+.section-head p{
+    color:var(--muted);
+    max-width:520px;
+}
+
+/* =========================================================
+   FEATURE CARDS
+========================================================= */
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.feature-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:25px;
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-7px);
+    box-shadow:var(--shadow);
+}
+
+.feature-icon{
+    width:48px;
+    height:48px;
+    border-radius:15px;
+    background:var(--surface-2);
+    display:grid;
+    place-items:center;
+    color:var(--primary);
+    font-size:21px;
+    margin-bottom:20px;
+}
+
+.feature-card h3{
+    margin-bottom:8px;
+}
+
+.feature-card p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-image{
+    min-height:450px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#172d79,#5377df);
+    position:relative;
+    overflow:hidden;
+    padding:30px;
+    color:white;
+}
+
+.about-image h3{
+    font-size:42px;
+    margin-top:40px;
+}
+
+.about-image p{
+    color:#cbd5ff;
+}
+
+.about-circle{
+    width:300px;
+    height:300px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:50%;
+    position:absolute;
+    right:-80px;
+    bottom:-80px;
+}
+
+.about-content h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.about-content p{
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+.check-list{
+    display:grid;
+    gap:12px;
+    margin:25px 0;
+}
+
+.check-list div{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.check{
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    background:#dcfce7;
+    color:var(--success);
+    display:grid;
+    place-items:center;
+    font-size:13px;
+}
+
+/* =========================================================
+   DEPARTMENTS
+========================================================= */
+
+.department-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.department{
+    padding:24px;
+    border-radius:20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+}
+
+.department span{
+    color:var(--primary);
+    font-weight:800;
+    font-size:12px;
+}
+
+.department h3{
+    margin:8px 0;
+}
+
+.department p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* =========================================================
+   PORTALS
+========================================================= */
+
+.portal-section{
+    background:#101936;
+    color:white;
+}
+
+.portal-section .section-head p{
+    color:#9da9ca;
+}
+
+.portal-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.portal{
+    padding:32px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:25px;
+    background:rgba(255,255,255,.05);
+    position:relative;
+    overflow:hidden;
+}
+
+.portal::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:rgba(36,87,255,.2);
+    border-radius:50%;
+    filter:blur(60px);
+    right:-50px;
+    bottom:-50px;
+}
+
+.portal.teacher::after{
+    background:rgba(0,201,167,.15);
+}
+
+.portal-icon{
+    width:55px;
+    height:55px;
+    border-radius:17px;
+    background:rgba(255,255,255,.1);
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    margin-bottom:25px;
+}
+
+.portal h3{
+    font-size:27px;
+    margin-bottom:10px;
+}
+
+.portal p{
+    color:#aab4d0;
+    margin-bottom:25px;
+}
+
+.portal-list{
+    display:grid;
+    gap:9px;
+    margin-bottom:25px;
+}
+
+.portal-list span{
+    color:#d6dcf0;
+    font-size:14px;
+}
+
+/* =========================================================
+   NOTICES
+========================================================= */
+
+.notice-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:25px;
+}
+
+.notice-list{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:24px;
+    overflow:hidden;
+}
+
+.notice{
+    padding:22px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    gap:18px;
+}
+
+.notice:last-child{
+    border-bottom:0;
+}
+
+.date-box{
+    width:55px;
+    min-width:55px;
+    height:58px;
+    background:var(--surface-2);
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    text-align:center;
+}
+
+.date-box strong{
+    color:var(--primary);
+    display:block;
+}
+
+.date-box small{
+    font-size:9px;
+    color:var(--muted);
+}
+
+.notice h4{
+    margin-bottom:4px;
+}
+
+.notice p{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.quick-box{
+    padding:28px;
+    border-radius:24px;
+    background:linear-gradient(145deg,#2457ff,#6c4cff);
+    color:white;
+}
+
+.quick-box h3{
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.quick-box p{
+    color:#dbe3ff;
+    margin-bottom:20px;
+}
+
+.quick-link{
+    display:block;
+    padding:14px;
+    background:rgba(255,255,255,.1);
+    border-radius:13px;
+    margin-bottom:10px;
+}
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:30px;
+}
+
+.contact-info{
+    background:#101936;
+    color:white;
+    padding:35px;
+    border-radius:25px;
+}
+
+.contact-item{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.contact-item span{
+    color:#9ca9ce;
+    font-size:13px;
+}
+
+.contact-form{
+    background:var(--surface);
+    padding:35px;
+    border-radius:25px;
+    border:1px solid var(--border);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.input,
+.input-group textarea,
+.input-group select{
+    width:100%;
+    padding:13px 15px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    outline:none;
+}
+
+textarea{
+    resize:vertical;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    padding:60px 0 25px;
+    background:#070b15;
+    color:white;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:50px;
+}
+
+.footer-title{
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.footer-col a{
+    display:block;
+    color:#8992a8;
+    font-size:14px;
+    margin:9px 0;
+}
+
+.footer-col p{
+    color:#8992a8;
+    font-size:14px;
+}
+
+.copyright{
+    padding-top:20px;
+    border-top:1px solid #1e2638;
+    color:#71798d;
+    font-size:12px;
+    text-align:center;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(8px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:3000;
+    padding:20px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:min(470px,100%);
+    background:var(--surface);
+    color:var(--text);
+    border-radius:25px;
+    padding:30px;
+    position:relative;
+    box-shadow:0 40px 100px rgba(0,0,0,.3);
+    animation:modalIn .25s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.97);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:15px;
+    width:35px;
+    height:35px;
+    border-radius:10px;
+    background:var(--surface-2);
+    color:var(--text);
+}
+
+.modal-header{
+    margin-bottom:25px;
+}
+
+.modal-header h2{
+    font-size:28px;
+}
+
+.modal-header p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.role-tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5px;
+    background:var(--bg);
+    padding:5px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.role-tab{
+    padding:10px;
+    border-radius:9px;
+    background:transparent;
+    color:var(--muted);
+    font-weight:700;
+}
+
+.role-tab.active{
+    background:var(--surface);
+    color:var(--primary);
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+}
+
+.switch-auth{
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:18px;
+}
+
+.switch-auth button{
+    background:none;
+    color:var(--primary);
+    font-weight:700;
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    background:var(--bg);
+    overflow:auto;
+}
+
+.dashboard.active{
+    display:block;
+}
+
+.dash-nav{
+    height:72px;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.user-area{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    display:grid;
+    place-items:center;
+    font-weight:800;
+}
+
+.dash-body{
+    display:grid;
+    grid-template-columns:240px 1fr;
+    min-height:calc(100vh - 72px);
+}
+
+.sidebar{
+    background:var(--surface);
+    border-right:1px solid var(--border);
+    padding:25px 15px;
+}
+
+.side-link{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:12px 14px;
+    border-radius:11px;
+    margin-bottom:5px;
+    color:var(--muted);
+    font-size:14px;
+    cursor:pointer;
+}
+
+.side-link.active,
+.side-link:hover{
+    color:var(--primary);
+    background:var(--surface-2);
+}
+
+.dashboard-main{
+    padding:30px;
+    max-width:1300px;
+}
+
+.dash-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.dash-header p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.dash-cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:25px;
+}
+
+.dash-card{
+    padding:22px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.dash-card-top{
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.dash-card strong{
+    display:block;
+    font-size:28px;
+    margin-top:10px;
+}
+
+.progress{
+    height:7px;
+    border-radius:20px;
+    background:var(--surface-2);
+    margin-top:12px;
+    overflow:hidden;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    border-radius:20px;
+    background:var(--primary);
+}
+
+.dash-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:20px;
+}
+
+.dash-panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:24px;
+}
+
+.dash-panel h3{
+    margin-bottom:18px;
+}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table th,
+.table td{
+    text-align:left;
+    padding:13px 8px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+
+.table th{
+    color:var(--muted);
+}
+
+.status{
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.status.green{
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.status.orange{
+    background:#fef3c7;
+    color:#b45309;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#111827;
+    color:white;
+    padding:14px 18px;
+    border-radius:13px;
+    display:none;
+    z-index:5000;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.toast.show{
+    display:block;
+    animation:toastIn .3s;
+}
+
+@keyframes toastIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1000px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+
+    .hero-grid,
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .feature-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .department-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .dash-cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+
+    .nav-actions .btn{
+        display:none;
+    }
+
+    .hero{
+        padding-top:120px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero-stats{
+        gap:20px;
+        flex-wrap:wrap;
+    }
+
+    .feature-grid,
+    .department-grid,
+    .portal-grid,
+    .notice-grid,
+    .contact-grid,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-head{
+        display:block;
+    }
+
+    .section-head h2{
+        margin-bottom:15px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dash-body{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .dashboard-main{
+        padding:18px;
+    }
+
+    .dash-cards{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .dash-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+ NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+<div class="container nav-inner">
+
+<a href="#" class="logo">
+
+<div class="logo-icon">B</div>
+
+<div class="logo-text">
+<strong>BIET</strong>
+<span>Davangere • Karnataka</span>
+</div>
+
+</a>
+
+<nav class="nav-links">
+
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#departments">Departments</a>
+<a href="#notices">Notices</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+<div class="nav-actions">
+
+<button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">
+🌙
+</button>
+
+<button class="btn btn-primary" onclick="openLogin('student')">
+Student Portal
+</button>
+
+<button class="btn btn-outline" onclick="openLogin('teacher')">
+Teacher
+</button>
+
+<button class="icon-btn mobile-menu" onclick="mobileNav()">
+☰
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- =========================================================
+ HERO
+========================================================= -->
+
+<main id="home">
+
+<section class="hero">
+
+<div class="container hero-grid">
+
+<div>
+
+<span class="badge">
+✦ ENGINEERING • TECHNOLOGY • INNOVATION
+</span>
+
+<h1>
+Build your
+<span class="gradient-text">future.</span>
+<br>
+Shape tomorrow.
+</h1>
+
+<p>
+Welcome to Bapuji Institute of Engineering and Technology,
+Davangere — a community where engineering education,
+innovation and industry meet.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#about" class="btn btn-primary">
+Explore BIET →
+</a>
+
+<button class="btn btn-outline"
+onclick="openLogin('student')">
+🎓 Student Portal
+</button>
+
+</div>
+
+<div class="hero-stats">
+
+<div class="stat">
+<strong>1979</strong>
+<span>Established</span>
+</div>
+
+<div class="stat">
+<strong>18+</strong>
+<span>Departments</span>
+</div>
+
+<div class="stat">
+<strong>3,456+</strong>
+<span>Students</span>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="hero-card">
+
+<div class="hero-card-top">
+
+<div>
+<span style="font-size:12px;color:#aebbe9">
+BAPUJI INSTITUTE OF
+</span>
+<h3>ENGINEERING & TECHNOLOGY</h3>
+</div>
+
+<span class="live">
+● DAVANGERE
+</span>
+
+</div>
+
+<div class="campus-visual">
+
+<div class="building">
+
+<div class="windows">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+</div>
+
+</div>
+
+<div class="hero-card-info">
+
+<span>Shamanur Road</span>
+<span>Davangere, Karnataka</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+ FEATURES
+========================================================= -->
+
+<section>
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+<span class="badge">ONE DIGITAL CAMPUS</span>
+<h2>Everything students<br>need in one place.</h2>
+</div>
+
+<p>
+A unified digital experience for academics,
+communication, campus life and career development.
+</p>
+
+</div>
+
+
+<div class="feature-grid">
+
+<div class="feature-card">
+
+<div class="feature-icon">📚</div>
+
+<h3>Academic Hub</h3>
+
+<p>
+Access timetable, attendance, assignments,
+results and academic resources.
+</p>
+
+</div>
+
+
+<div class="feature-card">
+
+<div class="feature-icon">👨‍🏫</div>
+
+<h3>Faculty Connect</h3>
+
+<p>
+Teachers can manage attendance, assignments,
+classes and student communication.
+</p>
+
+</div>
+
+
+<div class="feature-card">
+
+<div class="feature-icon">📢</div>
+
+<h3>Campus Updates</h3>
+
+<p>
+Get the latest announcements, examinations,
+events and important notices.
+</p>
+
+</div>
+
+
+<div class="feature-card">
+
+<div class="feature-icon">🚀</div>
+
+<h3>Career Center</h3>
+
+<p>
+Explore internships, placements, workshops
+and opportunities.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+ ABOUT
+========================================================= -->
+
+<section id="about">
+
+<div class="container about-grid">
+
+<div class="about-image">
+
+<span class="badge"
+style="background:rgba(255,255,255,.1);color:white;">
+SINCE 1979
+</span>
+
+<h3>Engineering<br>with purpose.</h3>
+
+<p style="margin-top:20px;">
+Bapuji Institute of Engineering and Technology
+is located in Davangere, Karnataka.
+</p>
+
+<div class="about-circle"></div>
+
+</div>
+
+
+<div class="about-content">
+
+<span class="badge">ABOUT BIET</span>
+
+<h2>
+A place to learn,
+create & lead.
+</h2>
+
+<p>
+Bapuji Institute of Engineering and Technology,
+Davangere provides an environment for students
+to develop strong technical knowledge, practical
+skills and professional capabilities.
+</p>
+
+<p>
+The institute brings together students, teachers,
+researchers and industry to create a vibrant
+engineering ecosystem.
+</p>
+
+<div class="check-list">
+
+<div>
+<span class="check">✓</span>
+<span>18+ academic departments</span>
+</div>
+
+<div>
+<span class="check">✓</span>
+<span>Technology-focused education</span>
+</div>
+
+<div>
+<span class="check">✓</span>
+<span>Industry & career opportunities</span>
+</div>
+
+<div>
+<span class="check">✓</span>
+<span>Student-centric campus experience</span>
+</div>
+
+</div>
+
+<a href="#contact" class="btn btn-primary">
+Connect with BIET →
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+ DEPARTMENTS
+========================================================= -->
+
+<section id="departments">
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+<span class="badge">ACADEMICS</span>
+<h2>Explore departments.</h2>
+</div>
+
+<p>
+Discover engineering disciplines and academic
+pathways available at BIET.
+</p>
+
+</div>
+
+
+<div class="department-grid">
+
+<div class="department">
+<span>01</span>
+<h3>Computer Science</h3>
+<p>Software, AI, data and computing technologies.</p>
+</div>
+
+<div class="department">
+<span>02</span>
+<h3>Information Science</h3>
+<p>Information systems and digital technologies.</p>
+</div>
+
+<div class="department">
+<span>03</span>
+<h3>Electronics & Communication</h3>
+<p>Communication, electronics and embedded systems.</p>
+</div>
+
+<div class="department">
+<span>04</span>
+<h3>Mechanical Engineering</h3>
+<p>Manufacturing, design and mechanical systems.</p>
+</div>
+
+<div class="department">
+<span>05</span>
+<h3>Civil Engineering</h3>
+<p>Infrastructure, construction and structural systems.</p>
+</div>
+
+<div class="department">
+<span>06</span>
+<h3>Electrical Engineering</h3>
+<p>Power systems, electrical machines and technology.</p>
+</div>
+
+<div class="department">
+<span>07</span>
+<h3>Artificial Intelligence</h3>
+<p>Machine learning, intelligent systems and automation.</p>
+</div>
+
+<div class="department">
+<span>08</span>
+<h3>Robotics & Automation</h3>
+<p>Robotics, control systems and industrial automation.</p>
+</div>
+
+<div class="department">
+<span>09</span>
+<h3>Applied Sciences</h3>
+<p>Mathematics, physics, chemistry and foundational sciences.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+ PORTALS
+========================================================= -->
+
+<section class="portal-section">
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+<span class="badge"
+style="background:rgba(255,255,255,.08);color:#8da9ff;">
+DIGITAL CAMPUS
+</span>
+
+<h2>Choose your portal.</h2>
+</div>
+
+<p>
+Secure spaces designed for students and faculty
+to manage their academic activities.
+</p>
+
+</div>
+
+
+<div class="portal-grid">
+
+<div class="portal">
+
+<div class="portal-icon">🎓</div>
+
+<h3>Student Portal</h3>
+
+<p>
+Your personal academic command center.
+Access everything from attendance to results.
+</p>
+
+<div class="portal-list">
+
+<span>✓ View attendance</span>
+<span>✓ Check examination results</span>
+<span>✓ Submit assignments</span>
+<span>✓ View timetable</span>
+<span>✓ Download academic documents</span>
+
+</div>
+
+<button class="btn btn-primary"
+onclick="openLogin('student')">
+Login as Student →
+</button>
+
+</div>
+
+
+<div class="portal teacher">
+
+<div class="portal-icon">👨‍🏫</div>
+
+<h3>Teacher Portal</h3>
+
+<p>
+A powerful workspace for faculty to manage
+classes, attendance and student academics.
+</p>
+
+<div class="portal-list">
+
+<span>✓ Manage attendance</span>
+<span>✓ Upload assignments</span>
+<span>✓ Manage marks</span>
+<span>✓ View student information</span>
+<span>✓ Publish announcements</span>
+
+</div>
+
+<button class="btn btn-success"
+onclick="openLogin('teacher')">
+Login as Teacher →
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+ NOTICES
+========================================================= -->
+
+<section id="notices">
+
+<div class="container">
+
+<div class="section-head">
+
+<div>
+<span class="badge">CAMPUS NOTICEBOARD</span>
+<h2>What's happening?</h2>
+</div>
+
+<p>
+Stay informed about examinations, events and
+important academic announcements.
+</p>
+
+</div>
+
+
+<div class="notice-grid">
+
+<div class="notice-list">
+
+<div class="notice">
+
+<div class="date-box">
+<strong>28</strong>
+<small>AUG</small>
+</div>
+
+<div>
+<h4>Academic Registration</h4>
+<p>
+Student academic registration and profile
+verification notice.
+</p>
+</div>
+
+</div>
+
+
+<div class="notice">
+
+<div class="date-box">
+<strong>25</strong>
+<small>AUG</small>
+</div>
+
+<div>
+<h4>Internal Assessment</h4>
+<p>
+Students are requested to check their
+department examination schedule.
+</p>
+</div>
+
+</div>
+
+
+<div class="notice">
+
+<div class="date-box">
+<strong>20</strong>
+<small>AUG</small>
+</div>
+
+<div>
+<h4>Campus Placement Drive</h4>
+<p>
+Eligible final-year students can register
+through the placement cell.
+</p>
+</div>
+
+</div>
+
+
+<div class="notice">
+
+<div class="date-box">
+<strong>18</strong>
+<small>AUG</small>
+</div>
+
+<div>
+<h4>Faculty Development Program</h4>
+<p>
+Registration open for upcoming faculty
+development activities.
+</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="quick-box">
+
+<h3>Need quick access?</h3>
+
+<p>
+Go directly to the services you use most.
+</p>
+
+<a href="#" class="quick-link">
+📅 Academic Calendar
+</a>
+
+<a href="#" class="quick-link">
+📖 Examination Cell
+</a>
+
+<a href="#" class="quick-link">
+💼 Placement Cell
+</a>
+
+<a href="#" class="quick-link">
+📚 Digital Library
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+ CONTACT
+========================================================= -->
+
+<section id="contact">
+
+<div class="container">
+
+<div class="contact-grid">
+
+<div class="contact-info">
+
+<span class="badge"
+style="background:rgba(255,255,255,.08);color:#8da9ff;">
+CONTACT
+</span>
+
+<h2 style="font-size:38px;margin-top:15px;">
+Let's connect.
+</h2>
+
+<div class="contact-item">
+<div>📍</div>
+<div>
+<strong>Campus</strong>
+<span>
+325, Shamanur Road, BIET,<br>
+Davangere, Karnataka 577004
+</span>
+</div>
+</div>
+
+<div class="contact-item">
+<div>☎️</div>
+<div>
+<strong>Phone</strong>
+<span>08192 22245</span>
+</div>
+</div>
+
+<div class="contact-item">
+<div>🌐</div>
+<div>
+<strong>Website</strong>
+<span>BIET Davangere</span>
+</div>
+</div>
+
+</div>
+
+
+<div class="contact-form">
+
+<h3 style="font-size:26px;margin-bottom:20px;">
+Send an enquiry
+</h3>
+
+<form onsubmit="sendMessage(event)">
+
+<div class="form-grid">
+
+<div class="input-group">
+<label>Name</label>
+<input class="input"
+required
+placeholder="Your name">
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input class="input"
+type="email"
+required
+placeholder="you@example.com">
+</div>
+
+</div>
+
+<div class="input-group">
+
+<label>Department</label>
+
+<select required>
+
+<option value="">Select department</option>
+<option>Computer Science</option>
+<option>Information Science</option>
+<option>Electronics & Communication</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+<option>Electrical Engineering</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Message</label>
+
+<textarea
+rows="5"
+required
+placeholder="How can we help?"></textarea>
+
+</div>
+
+<button class="btn btn-primary">
+Send Message →
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+ FOOTER
+========================================================= -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<div class="logo">
+
+<div class="logo-icon">B</div>
+
+<div class="logo-text">
+<strong style="color:white;">BIET</strong>
+<span style="color:#8992a8;">
+Davangere • Karnataka
+</span>
+</div>
+
+</div>
+
+<p style="margin-top:18px;">
+Engineering education, innovation and
+opportunity — together.
+</p>
+
+</div>
+
+
+<div class="footer-col">
+
+<div class="footer-title">Explore</div>
+
+<a href="#about">About BIET</a>
+<a href="#departments">Departments</a>
+<a href="#notices">Notices</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+
+<div class="footer-col">
+
+<div class="footer-title">Portals</div>
+
+<a href="#" onclick="openLogin('student')">
+Student Login
+</a>
+
+<a href="#" onclick="openLogin('teacher')">
+Teacher Login
+</a>
+
+<a href="#">
+Academic Calendar
+</a>
+
+<a href="#">
+Examination
+</a>
+
+</div>
+
+
+<div class="footer-col">
+
+<div class="footer-title">Campus</div>
+
+<a href="#">Library</a>
+<a href="#">Placement Cell</a>
+<a href="#">Clubs</a>
+<a href="#">Events</a>
+
+</div>
+
+</div>
+
+
+<div class="copyright">
+
+© 2026 Bapuji Institute of Engineering and Technology,
+Davangere. All Rights Reserved.
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- =========================================================
+ LOGIN MODAL
+========================================================= -->
+
+<div class="modal" id="loginModal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeModal('loginModal')">
+×
+</button>
+
+<div class="modal-header">
+
+<h2>Welcome back.</h2>
+
+<p>
+Login to your BIET academic portal.
+</p>
+
+</div>
+
+
+<div class="role-tabs">
+
+<button
+class="role-tab active"
+id="studentTab"
+onclick="setRole('student')">
+
+🎓 Student
+
+</button>
+
+<button
+class="role-tab"
+id="teacherTab"
+onclick="setRole('teacher')">
+
+👨‍🏫 Teacher
+
+</button>
+
+</div>
+
+
+<form onsubmit="login(event)">
+
+<div class="input-group">
+
+<label id="userLabel">
+Student ID / Email
+</label>
+
+<input
+id="loginUser"
+class="input"
+required
+placeholder="Enter your ID">
+
+</div>
+
+
+<div class="input-group">
+
+<label>Password</label>
+
+<input
+id="loginPassword"
+class="input"
+type="password"
+required
+placeholder="Enter password">
+
+</div>
+
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:12px;
+margin-bottom:20px;
+">
+
+<label>
+<input type="checkbox">
+ Remember me
+</label>
+
+<a href="#" style="color:var(--primary);">
+Forgot password?
+</a>
+
+</div>
+
+
+<button class="btn btn-primary"
+style="width:100%;">
+
+Login to Portal →
+
+</button>
+
+</form>
+
+
+<div class="switch-auth">
+
+Don't have an account?
+
+<button onclick="switchToSignup()">
+Create account
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+ SIGNUP MODAL
+========================================================= -->
+
+<div class="modal" id="signupModal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeModal('signupModal')">
+×
+</button>
+
+<div class="modal-header">
+
+<h2>Create account.</h2>
+
+<p>
+Create your BIET academic portal account.
+</p>
+
+</div>
+
+
+<div class="role-tabs">
+
+<button
+class="role-tab active"
+id="signupStudentTab"
+onclick="setSignupRole('student')">
+
+🎓 Student
+
+</button>
+
+<button
+class="role-tab"
+id="signupTeacherTab"
+onclick="setSignupRole('teacher')">
+
+👨‍🏫 Teacher
+
+</button>
+
+</div>
+
+
+<form onsubmit="signup(event)">
+
+<div class="input-group">
+
+<label>Full Name</label>
+
+<input
+id="signupName"
+class="input"
+required
+placeholder="Enter full name">
+
+</div>
+
+
+<div class="input-group">
+
+<label id="signupIdLabel">
+Student ID
+</label>
+
+<input
+id="signupId"
+class="input"
+required
+placeholder="Enter ID">
+
+</div>
+
+
+<div class="input-group">
+
+<label>Email</label>
+
+<input
+id="signupEmail"
+class="input"
+type="email"
+required
+placeholder="college@example.com">
+
+</div>
+
+
+<div class="input-group">
+
+<label>Password</label>
+
+<input
+id="signupPassword"
+class="input"
+type="password"
+required
+minlength="6"
+placeholder="Create password">
+
+</div>
+
+
+<button class="btn btn-primary"
+style="width:100%;">
+
+Create Account →
+
+</button>
+
+</form>
+
+
+<div class="switch-auth">
+
+Already have an account?
+
+<button onclick="switchToLogin()">
+Login
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+ DASHBOARD
+========================================================= -->
+
+<div class="dashboard" id="dashboard">
+
+<div class="dash-nav">
+
+<div class="logo">
+
+<div class="logo-icon">B</div>
+
+<div class="logo-text">
+<strong>BIET PORTAL</strong>
+<span id="dashRole">Student Dashboard</span>
+</div>
+
+</div>
+
+
+<div class="user-area">
+
+<div>
+<strong id="dashUserName">Student</strong>
+<div style="font-size:11px;color:var(--muted);">
+Academic Portal
+</div>
+</div>
+
+<div class="avatar" id="dashAvatar">
+S
+</div>
+
+<button class="btn btn-outline"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</div>
+
+
+<div class="dash-body">
+
+<aside class="sidebar">
+
+<div class="side-link active">
+🏠 Dashboard
+</div>
+
+<div class="side-link">
+📅 Timetable
+</div>
+
+<div class="side-link">
+📊 Attendance
+</div>
+
+<div class="side-link">
+📝 Assignments
+</div>
+
+<div class="side-link">
+📈 Results
+</div>
+
+<div class="side-link">
+📢 Notices
+</div>
+
+<div class="side-link">
+📚 Resources
+</div>
+
+<div class="side-link">
+⚙️ Settings
+</div>
+
+</aside>
+
+
+<main class="dashboard-main">
+
+<div class="dash-header">
+
+<div>
+
+<h1 id="dashboardTitle">
+Good morning! 👋
+</h1>
+
+<p>
+Here's what's happening with your academics.
+</p>
+
+</div>
+
+<button class="btn btn-primary">
++ Quick Action
+</button>
+
+</div>
+
+
+<!-- STUDENT CARDS -->
+
+<div class="dash-cards">
+
+<div class="dash-card">
+
+<div class="dash-card-top">
+<span>Attendance</span>
+<span>📊</span>
+</div>
+
+<strong>86%</strong>
+
+<div class="progress">
+<span style="width:86%"></span>
+</div>
+
+</div>
+
+
+<div class="dash-card">
+
+<div class="dash-card-top">
+<span>CGPA</span>
+<span>🎯</span>
+</div>
+
+<strong>8.42</strong>
+
+<span style="
+font-size:12px;
+color:var(--success);
+">
+↑ 0.32 this semester
+</span>
+
+</div>
+
+
+<div class="dash-card">
+
+<div class="dash-card-top">
+<span>Assignments</span>
+<span>📝</span>
+</div>
+
+<strong>12</strong>
+
+<span style="
+font-size:12px;
+color:var(--muted);
+">
+8 completed
+</span>
+
+</div>
+
+
+<div class="dash-card">
+
+<div class="dash-card-top">
+<span>Credits</span>
+<span>🏆</span>
+</div>
+
+<strong>96</strong>
+
+<span style="
+font-size:12px;
+color:var(--muted);
+">
+of 120 required
+</span>
+
+</div>
+
+</div>
+
+
+<div class="dash-grid">
+
+
+<div class="dash-panel">
+
+<h3>Today's Timetable</h3>
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Time</th>
+<th>Subject</th>
+<th>Room</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>09:00</td>
+<td>Data Structures</td>
+<td>CS-204</td>
+<td>
+<span class="status green">
+Completed
+</span>
+</td>
+</tr>
+
+<tr>
+<td>11:00</td>
+<td>Operating Systems</td>
+<td>CS-301</td>
+<td>
+<span class="status orange">
+Upcoming
+</span>
+</td>
+</tr>
+
+<tr>
+<td>14:00</td>
+<td>Database Systems</td>
+<td>LAB-03</td>
+<td>
+<span class="status orange">
+Upcoming
+</span>
+</td>
+</tr>
+
+<tr>
+<td>16:00</td>
+<td>Project Work</td>
+<td>LAB-01</td>
+<td>
+<span class="status orange">
+Upcoming
+</span>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<div class="dash-panel">
+
+<h3>Recent Notices</h3>
+
+<div style="
+padding:14px 0;
+border-bottom:1px solid var(--border);
+">
+
+<strong style="font-size:14px;">
+Internal Assessment
+</strong>
+
+<p style="
+font-size:12px;
+color:var(--muted);
+">
+Check your examination schedule.
+</p>
+
+</div>
+
+
+<div style="
+padding:14px 0;
+border-bottom:1px solid var(--border);
+">
+
+<strong style="font-size:14px;">
+Placement Drive
+</strong>
+
+<p style="
+font-size:12px;
+color:var(--muted);
+">
+Registration closes soon.
+</p>
+
+</div>
+
+
+<div style="padding:14px 0;">
+
+<strong style="font-size:14px;">
+Academic Registration
+</strong>
+
+<p style="
+font-size:12px;
+color:var(--muted);
+">
+Profile verification required.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+Success
+</div>
+
+
+<script>
+
+/* =========================================================
+   GLOBAL VARIABLES
+========================================================= */
+
+let currentRole = "student";
+
+
+/* =========================================================
+   THEME
+========================================================= */
+
+function toggleTheme(){
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "bietTheme",
+        document.body.classList.contains("dark")
+        ? "dark"
+        : "light"
+    );
+}
+
+if(localStorage.getItem("bietTheme")==="dark"){
+    document.body.classList.add("dark");
+}
+
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+function openLogin(role="student"){
+
+    currentRole = role;
+
+    setRole(role);
+
+    document
+    .getElementById("loginModal")
+    .classList.add("active");
+}
+
+
+function closeModal(id){
+
+    document
+    .getElementById(id)
+    .classList.remove("active");
+}
+
+
+function setRole(role){
+
+    currentRole = role;
+
+    const studentTab =
+        document.getElementById("studentTab");
+
+    const teacherTab =
+        document.getElementById("teacherTab");
+
+    studentTab.classList.toggle(
+        "active",
+        role==="student"
+    );
+
+    teacherTab.classList.toggle(
+        "active",
+        role==="teacher"
+    );
+
+    document.getElementById("userLabel").innerText =
+        role==="student"
+        ? "Student ID / Email"
+        : "Faculty ID / Email";
+
+    document.getElementById("loginUser").placeholder =
+        role==="student"
+        ? "Example: 4BI22CS001"
+        : "Example: BIET-FAC-001";
+}
+
+
+/* =========================================================
+   SIGNUP
+========================================================= */
+
+function switchToSignup(){
+
+    closeModal("loginModal");
+
+    document
+    .getElementById("signupModal")
+    .classList.add("active");
+
+    setSignupRole(currentRole);
+}
+
+
+function switchToLogin(){
+
+    closeModal("signupModal");
+
+    openLogin(currentRole);
+}
+
+
+function setSignupRole(role){
+
+    currentRole = role;
+
+    document
+    .getElementById("signupStudentTab")
+    .classList.toggle("active",role==="student");
+
+    document
+    .getElementById("signupTeacherTab")
+    .classList.toggle("active",role==="teacher");
+
+    document
+    .getElementById("signupIdLabel")
+    .innerText =
+        role==="student"
+        ? "Student ID"
+        : "Faculty ID";
+
+    document
+    .getElementById("signupId")
+    .placeholder =
+        role==="student"
+        ? "Example: 4BI22CS001"
+        : "Example: BIET-FAC-001";
+}
+
+
+/* =========================================================
+   ACCOUNT CREATION
+========================================================= */
+
+function signup(event){
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("signupName").value;
+
+    const id =
+        document.getElementById("signupId").value;
+
+    const email =
+        document.getElementById("signupEmail").value;
+
+    const password =
+        document.getElementById("signupPassword").value;
+
+    const account = {
+
+        name:name,
+        id:id,
+        email:email,
+        password:password,
+        role:currentRole
+
+    };
+
+    localStorage.setItem(
+        "bietAccount",
+        JSON.stringify(account)
+    );
+
+    closeModal("signupModal");
+
+    showToast(
+        "Account created successfully!"
+    );
+
+    setTimeout(()=>{
+
+        openLogin(currentRole);
+
+    },700);
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+function login(event){
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("loginUser").value;
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    const stored =
+        JSON.parse(
+            localStorage.getItem("bietAccount")
+        );
+
+
+    /*
+       DEMO LOGIN
+
+       If account exists, validate it.
+       Otherwise demo login is allowed.
+    */
+
+    if(stored){
+
+        if(
+            username !== stored.id &&
+            username !== stored.email
+        ){
+
+            showToast("Account not found.");
+            return;
+        }
+
+        if(password !== stored.password){
+
+            showToast("Incorrect password.");
+            return;
+        }
+    }
+
+
+    const name =
+        stored?.name ||
+        (currentRole==="student"
+        ? "BIET Student"
+        : "BIET Faculty");
+
+
+    closeModal("loginModal");
+
+    showDashboard(
+        name,
+        currentRole
+    );
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function showDashboard(name,role){
+
+    document
+    .getElementById("dashboard")
+    .classList.add("active");
+
+
+    document
+    .getElementById("dashUserName")
+    .innerText = name;
+
+
+    document
+    .getElementById("dashAvatar")
+    .innerText =
+        name.charAt(0).toUpperCase();
+
+
+    document
+    .getElementById("dashRole")
+    .innerText =
+        role==="student"
+        ? "Student Dashboard"
+        : "Teacher Dashboard";
+
+
+    document
+    .getElementById("dashboardTitle")
+    .innerText =
+        role==="student"
+        ? "Good morning! 👋"
+        : "Welcome back, Faculty! 👋";
+
+
+    document.body.style.overflow="hidden";
+}
+
+
+function logout(){
+
+    document
+    .getElementById("dashboard")
+    .classList.remove("active");
+
+    document.body.style.overflow="";
+
+    showToast("Logged out successfully.");
+}
+
+
+/* =========================================================
+   CONTACT FORM
+========================================================= */
+
+function sendMessage(event){
+
+    event.preventDefault();
+
+    event.target.reset();
+
+    showToast(
+        "Thank you! Your enquiry has been submitted."
+    );
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.innerText = message;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show");
+
+    },3000);
+}
+
+
+/* =========================================================
+   MOBILE NAV
+========================================================= */
+
+function mobileNav(){
+
+    const nav =
+        document.querySelector(".nav-links");
+
+    if(nav.style.display==="flex"){
+
+        nav.style.display="none";
+
+    }else{
+
+        nav.style.display="flex";
+
+        nav.style.position="absolute";
+        nav.style.top="76px";
+        nav.style.left="0";
+        nav.style.right="0";
+
+        nav.style.padding="20px";
+
+        nav.style.background="var(--surface)";
+
+        nav.style.flexDirection="column";
+        nav.style.alignItems="flex-start";
+
+        nav.style.borderBottom=
+            "1px solid var(--border)";
+    }
+}
+
+
+/* =========================================================
+   CLOSE MODAL WHEN CLICKING BACKDROP
+========================================================= */
+
+document.querySelectorAll(".modal")
+.forEach(modal=>{
+
+    modal.addEventListener(
+        "click",
+        function(event){
+
+            if(event.target===modal){
+
+                modal.classList.remove("active");
+
+            }
+
+        }
+    );
+
+});
+
+
+/* =========================================================
+   ESC KEY
+========================================================= */
+
+document.addEventListener(
+"keydown",
+function(event){
+
+    if(event.key==="Escape"){
+
+        document
+        .querySelectorAll(".modal")
+        .forEach(modal=>{
+            modal.classList.remove("active");
+        });
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
